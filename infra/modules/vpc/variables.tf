@@ -17,7 +17,7 @@ variable "az_count" {
   type        = number
   description = "Number of Availability Zones to utilize"
   validation {
-    condition = var.az_count >= 2
+    condition     = var.az_count >= 2
     error_message = "Invalid availability zones count at least 2"
   }
 }

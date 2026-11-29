@@ -4,12 +4,9 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+
   }
   cloud {
-    organization = "bemtech-io"
-    workspaces {
-      name = "eks-enterprise-platform-dev"
-    }
   }
 }
 
@@ -19,3 +16,4 @@ provider "aws" {
     tags = local.tags
   }
 }
+
