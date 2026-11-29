@@ -1,13 +1,10 @@
-
 locals {
   available_azs     = data.aws_availability_zones.available.names
   possible_az_count = min(var.az_count, length(data.aws_availability_zones.available.names))
 }
 
-
 module "vpc" {
   source = "terraform-aws-modules/vpc/aws"
-
   name = var.vpc_name
   cidr = var.cidr
   azs  = slice(local.available_azs, 0, local.possible_az_count)
@@ -24,17 +21,13 @@ module "vpc" {
 
   enable_nat_gateway = var.environment == "dev"
   single_nat_gateway = var.environment == "dev"
-
   public_subnet_tags = {
     "kubernetes.io/role/elb" = "1"
   }
-
   private_subnet_tags = {
     "kubernetes.io/role/internal-elb" = "1"
   }
 }
-
-## add configuration for the prod and staging to use a regional nat gateway
 
 resource "aws_nat_gateway" "main_nat_gateway" {
   count             = var.environment == "dev" ? 0 : 1

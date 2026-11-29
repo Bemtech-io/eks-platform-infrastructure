@@ -14,7 +14,6 @@ variable "project_name" {
   default     = "eks-enterprise-platform"
 }
 
-
 variable "environment" {
   type        = string
   description = "Environment name"
